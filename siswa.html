@@ -14,19 +14,27 @@
      
      <script type="module">
         // impor fungsi atau library atau module dari file main.js
-         import { daftarSiswa } from "./main.js";
+         import { daftarSiswa, hapusSiswa, ubahSiswa } from "./main.js";
+         
+         // hapus siswa
+          // await hapusSiswa('1Ud1LrBjGhUyNxssSBix')
+          
+          // ubah siswa
+         await ubahSiswa('Im8HzdaYpRRzUfCAmJX4','tiara', 'X')
          
          // menampilkan daftar siswa
-         let dataSiswa = await
-         daftarSiswa()
+         let dataSiswa = await daftarSiswa()
          let teks = ''
+         let nomor = 1
          
          // loop data siswa
          dataSiswa.forEach((siswa) => {
-         teks += 'nama : ' + siswa.nama +', kelas : ' + siswa.kelas
+         teks += 'nama : ' + siswa.nama +', kelas : ' + siswa.kelas +', ID:' + siswa.id +'<br>' 
+         nomor++
+            
          })
          
-         document.getElemenById('daftar').innerHTML = teks
+         document.getElementById('daftar').innerHTML = teks
     </script>
 </body>
 
